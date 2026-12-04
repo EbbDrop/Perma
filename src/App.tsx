@@ -610,6 +610,9 @@ function AdminEditSlots() {
         if (type === "text") {
           value = event.target.value;
         } else if (type == "dt"){
+          if (event.nativeEvent.type !== "input") {
+            return;
+          }
           value = DateTime.fromISO(event.target.value).toUTC().toISO() as string;
         } else if (type === "id") {
           value = event.target.value || null;
@@ -1183,10 +1186,16 @@ function AdminEditEvents() {
           Start: 
           <input
             type="datetime-local"
-            onChange={e => void updateEvent({
-              event: event._id,
-              data: {start: DateTime.fromISO(e.target.value).toUTC().toISO() as string},
-            })}
+            onChange={e => {
+              e.preventDefault();
+              if (e.nativeEvent.type !== "input") {
+                return;
+              }
+              updateEvent({
+                event: event._id,
+                data: {start: DateTime.fromISO(e.target.value).toUTC().toISO() as string},
+              });
+            }}
             value={DateTime.fromISO(event.start).toLocal().toISO({includeOffset: false}) as string}
           />
         </label>

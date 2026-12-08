@@ -23,7 +23,7 @@ export default defineSchema({
     group: v.id("group"),
 
     calendarSettings: v.object({
-      hiddenTimeAsAllDay: v.optional(v.boolean()),
+      hiddenTimeAsAllDay: v.boolean(),
       showAllSlots: v.boolean(),
       hiddenEventTypes: v.array(v.id("eventType"))
     })

@@ -238,12 +238,6 @@ function Me() {
   const baseUrl = import.meta.env.VITE_CONVEX_SITE_URL as string
   const calendarUrl = `${baseUrl}/calendar.ics?group=${me.group}&user=${me._id}`;
 
-  const onChangeAllSlots= (allSlots: boolean) => {
-    updateCalendarSettings({
-      showAllSlots: allSlots,
-    })
-  };
-
   return (
     <div className="main-layout columns-layout">
       <div className="small-colum">
@@ -286,9 +280,50 @@ function Me() {
         <br/>
         <h5>Kalender instellingen:</h5>
         <div className="options-rows">
-          <label className="option">Toon enkel waneer ik perma heb<input type="radio" name="showAll" onChange={_ => onChangeAllSlots(false)} checked={!me.calendarSettings.showAllSlots}/></label>
-          <label className="option">Toon wie waneer perma heeft<input type="radio" name="showAll" onChange={_ => onChangeAllSlots(true)} checked={me.calendarSettings.showAllSlots}/></label>
+          <label className="option">
+            Toon enkel waneer ik perma heb
+            <input
+              type="radio"
+              name="showAll"
+              onChange={_ => {
+                updateCalendarSettings({
+                    showAllSlots: false,
+                });
+              }}
+              checked={!me.calendarSettings.showAllSlots}
+            />
+          </label>
+          <label className="option">
+            Toon wie waneer perma heeft
+            <input
+              type="radio"
+              name="showAll"
+              onChange={_ => {
+                updateCalendarSettings({
+                    showAllSlots: true,
+                });
+              }}
+              checked={me.calendarSettings.showAllSlots}
+            />
+          </label>
         </div>
+        <hr/>
+        <div className="options-rows">
+          <label className="option">
+            Toon shiften zonder vaste tijd (zoals koken) als een hele dag event
+            <input
+              type="checkbox"
+              name="showAll"
+              onChange={e => {
+                updateCalendarSettings({
+                    hiddenTimeAsAllDay: e.target.checked,
+                });
+              }}
+              checked={me.calendarSettings.hiddenTimeAsAllDay}
+            />
+          </label>
+        </div>
+        <br/>
         <br/>
         <h5>Evenementen:</h5>
         <span>Welke andere evenementen will je dat er ook ik jou kalender worden opgenomen:</span>

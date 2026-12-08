@@ -18,12 +18,14 @@
     "convex": "^1.45.0",
     "ical-generator": "^11.1.1",
     "luxon": "^3.7.2",
+    "object-hash": "^3.0.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "react-router": "^8.3.1",
     "use-local-storage-state": "^20.0.0"
   },
   "devDependencies": {
+    "@types/object-hash": "^3.0.6",
     "@convex-dev/eslint-plugin": "^4.0.0",
     "@eslint/js": "^10.0.1",
     "@types/luxon": "^3.7.5",

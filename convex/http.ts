@@ -5,6 +5,7 @@ import { httpAction } from "./_generated/server";
 import { Id } from "./_generated/dataModel";
 import ical from "ical-generator";
 import { DateTime } from "luxon";
+import hash from "object-hash";
 
 const http = httpRouter();
 
@@ -28,6 +29,7 @@ http.route({
           user: user as Id<"users">,
           group: group as Id<"group">,
       });
+      const extraHash = hash(you.calendarSettings);
 
       let nameCalendar = "Permanentie";
       if (!you.calendarSettings.showAllSlots) {
@@ -65,9 +67,9 @@ http.route({
           start: DateTime.fromISO(slot.start),
           end: DateTime.fromISO(slot.end),
 
-          allDay: !slot.showTime,
+          allDay: !slot.showTime && you.calendarSettings.hiddenTimeAsAllDay,
 
-          id: slot._id,
+          id: slot._id + extraHash,
           stamp: DateTime.fromMillis(slot._creationTime),
         });
       }

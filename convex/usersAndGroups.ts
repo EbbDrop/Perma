@@ -1,6 +1,6 @@
 import { getAuthUserId, createAccount, modifyAccountCredentials } from "@convex-dev/auth/server";
 import { v } from "convex/values";
-import { QueryCtx, query, mutation, ActionCtx } from "./_generated/server";
+import { QueryCtx, query, mutation, ActionCtx, internalMutation } from "./_generated/server";
 import { Doc } from "./_generated/dataModel";
 import { idFromGroupAndName } from "./auth";
 
@@ -346,4 +346,20 @@ export const users = query({
         const user = await getAuthUser(ctx);
         return await ctx.db.query("users").withIndex("by_group", q => q.eq("group", user.group)).collect();
     },
+});
+
+export const addHiddenTimeAsAllDay = internalMutation({
+  args: {
+  },
+  handler: async (ctx) => {
+      const users = await ctx.db.query("users").collect();
+      for (const user of users) {
+          ctx.db.patch("users", user._id, {
+              calendarSettings: {
+                  ...user.calendarSettings,
+                  hiddenTimeAsAllDay: true,
+              }
+          })
+      }
+  },
 });

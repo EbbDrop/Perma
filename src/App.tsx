@@ -356,16 +356,16 @@ function slotStrings(slot: Doc<"slots">) {
     const start = DateTime.fromISO(slot.start).toLocal();
     const end = DateTime.fromISO(slot.end).toLocal();
 
-    const dayString = start.toLocaleString({ weekday: "long", day: "2-digit", month: "2-digit" });
+    const dayString = start.toLocaleString({ weekday: "long", day: "2-digit", month: "2-digit" }, { locale: "nl-BE" });
     
     let fullName = <span>{slot.name}</span>;
     if (slot.showTime) {
-      const startHour = start.toLocaleString(DateTime.TIME_SIMPLE);
+      const startHour = start.toLocaleString(DateTime.TIME_SIMPLE, { locale: "nl-BE" });
       let endHour;
       if (end.hasSame(start, "day")) {
-        endHour = end.toLocaleString(DateTime.TIME_SIMPLE);
+        endHour = end.toLocaleString(DateTime.TIME_SIMPLE, { locale: "nl-BE" });
       } else {
-        endHour = end.toLocaleString({ weekday: 'short', hour: '2-digit', minute: '2-digit' });
+        endHour = end.toLocaleString({ weekday: 'short', hour: '2-digit', minute: '2-digit' }, { locale: "nl-BE" });
       }
 
       fullName = <span>{slot.name} <span className="slot-time-range">({startHour} tot {endHour})</span></span>
